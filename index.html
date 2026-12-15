@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ASC board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffbf7,#131019);--card:light-dark(#ffffff,#1d1826);--ink:light-dark(#211a33,#f1edf8);--mute:light-dark(#6b6478,#a69fb4);
+--line:light-dark(#ebe4f5,#2e2740);--brand:light-dark(#6b46c1,#a78bfa);--bar:light-dark(#553c9a,#241b3b);
+--go:light-dark(#15803d,#4ade80);--stop:light-dark(#c62828,#f87171);--warn-bg:light-dark(#fdecec,#3a1717);--chip:light-dark(#f3effb,#2a2238)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+header{background:var(--bar);color:#fff;padding:18px max(16px,4vw) 20px}
+header .wrap,main{max-width:880px;margin:0 auto}
+.brand{font-size:14px;font-weight:600;opacity:.8}
+h1{font-size:32px;line-height:1.05;margin:6px 0 4px;font-weight:700;letter-spacing:-.01em}
+.date{font-size:15px;opacity:.85}
+main{padding:20px max(16px,4vw) 40px}
+.sum{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;margin-bottom:14px}
+.big{font-size:40px;font-weight:700;line-height:1}
+.big small{display:block;font-size:15px;font-weight:500;color:var(--mute);margin-top:6px}
+.ctl{display:flex;gap:10px;align-items:center;margin-left:auto}
+.ctl label{font-size:14px;color:var(--mute)}
+select,button{font:inherit;font-size:16px;color:inherit}
+select{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.alerts{display:grid;gap:8px;margin:0 0 14px}
+.alert{background:var(--warn-bg);color:var(--stop);border-radius:10px;padding:10px 14px;font-size:15px;font-weight:500}
+.list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.row.done{opacity:.55}
+.top{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:start}
+.time{display:block;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.room,.sx{font-size:13px;color:var(--mute);font-weight:500}
+.room{display:block}
+.pt{font-weight:600}
+.proc{display:block;font-size:14px;color:var(--mute)}
+.st{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;white-space:nowrap}
+.dot{width:18px;height:18px;border-radius:50%;flex:none}
+.go{color:var(--go)}.go .dot{background:var(--go)}
+.stop{color:var(--stop)}.stop .dot{background:var(--stop)}
+.phase{background:var(--chip);color:var(--brand);border-radius:999px;padding:3px 10px;font-size:13px}
+.bot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding-left:68px}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px 0 10px;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer;font-size:15px}
+.chk[aria-checked=true]{border-color:var(--go)}
+.box{width:22px;height:22px;border-radius:6px;border:2px solid var(--mute);flex:none;display:grid;place-items:center}
+.chk[aria-checked=true] .box{background:var(--go);border-color:var(--go)}
+.chk[aria-checked=true] .box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.act{margin-left:auto;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;cursor:pointer}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.act.alt{background:none;border:1px solid var(--line);color:var(--ink)}
+.mode{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.mode h2{font-size:15px;margin:0 0 8px;font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:0 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.reset{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;margin-top:12px}
+@media(max-width:560px){.top{grid-template-columns:50px minmax(0,1fr) auto;gap:10px}.bot{padding-left:0}.st .lbl{display:none}.big{font-size:34px}.act{margin-left:0;flex:1 1 100%}.checks{flex:1 1 100%}.checks.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.three .chk{padding:0 6px;gap:6px;font-size:14px;justify-content:center}}
+@media(prefers-reduced-motion:no-preference){.chk,.act{transition:background-color .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">NovaScribe</div>
+  <h1>ASC board</h1>
+  <div class="date" id="today"></div>
+</div></header>
+
+<main>
+  <div class="sum">
+    <div class="big" id="count"></div>
+    <div class="ctl">
+      <label for="who">Surgeon</label>
+      <select id="who"><option value="">All surgeons</option></select>
+    </div>
+  </div>
+  <div class="alerts" id="alerts" aria-live="polite"></div>
+  <ul class="list" id="list"></ul>
+
+  <section class="mode">
+    <h2>What turns a case green</h2>
+    <div class="seg" role="group" aria-label="Readiness rule">
+      <button id="m3" aria-pressed="true">Three checks</button>
+      <button id="m1" aria-pressed="false">One check</button>
+    </div>
+    <p class="note">Three checks: H&amp;P signed, consent signed, site marked. One check: a single &ldquo;surgeon&rsquo;s part done&rdquo;.</p>
+    <p class="note">Sample patients, not real. Changes stay on this device.</p>
+    <button class="reset" id="reset">Reset sample day</button>
+  </section>
+</main>
+
+<script>
+{
+const SAMPLE=[
+ {t:'07:30',room:'OR 1',sx:'Dr. Hale',pt:'Whitfield, J.',proc:'Right knee arthroscopy, partial medial meniscectomy',phase:'done',hp:1,con:1,mark:1},
+ {t:'08:15',room:'OR 2',sx:'Dr. Hale',pt:'Delgado, M.',proc:'Left shoulder arthroscopy, rotator cuff repair',phase:'or',hp:1,con:1,mark:1},
+ {t:'09:15',room:'OR 1',sx:'Dr. Hale',pt:'Nguyen, T.',proc:'Right carpal tunnel release',phase:'pre',hp:1,con:1,mark:0},
+ {t:'10:00',room:'OR 2',sx:'Dr. Hale',pt:'Barrett, L.',proc:'Left ACL reconstruction, hamstring autograft',phase:'pre',hp:1,con:0,mark:0},
+ {t:'10:45',room:'OR 1',sx:'Dr. Hale',pt:'Osei, K.',proc:'Right ring finger trigger release',phase:'pre',hp:0,con:0,mark:0},
+ {t:'11:30',room:'OR 2',sx:'Dr. Hale',pt:'Park, S.',proc:'Left knee arthroscopy, chondroplasty',phase:'pre',hp:0,con:0,mark:0},
+ {t:'07:45',room:'OR 3',sx:'Dr. Okafor',pt:'Ramirez, A.',proc:'Right total knee arthroplasty',phase:'or',hp:1,con:1,mark:1},
+ {t:'10:15',room:'OR 3',sx:'Dr. Okafor',pt:'Fischer, D.',proc:'Left hip arthroscopy, labral repair',phase:'pre',hp:1,con:1,mark:1},
+ {t:'12:00',room:'OR 3',sx:'Dr. Okafor',pt:'Holloway, R.',proc:'Right ankle fracture, open reduction internal fixation',phase:'pre',hp:1,con:0,mark:0}
+];
+const ITEMS=[['hp','H&P'],['con','Consent'],['mark','Site mark']];
+const NEED={hp:'H&P',con:'consent',mark:'site mark'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fresh=()=>({mode:3,who:'',cases:SAMPLE.map((c,i)=>({...c,id:i}))});
+let S=fresh();
+
+const ready=c=>c.hp&&c.con&&c.mark;
+const missing=c=>ITEMS.filter(([k])=>!c[k]).map(([k])=>NEED[k]);
+const rows=()=>S.cases.filter(c=>!S.who||c.sx===S.who).sort((a,b)=>a.t.localeCompare(b.t));
+
+function status(c){
+  if(c.phase==='or')return `<span class="st"><span class="phase">In ${esc(c.room)}</span></span>`;
+  if(c.phase==='done')return `<span class="st"><span class="phase">Finished</span></span>`;
+  return ready(c)
+    ?`<span class="st go" aria-label="Ready"><span class="dot"></span><span class="lbl">Ready</span></span>`
+    :`<span class="st stop" aria-label="Not ready"><span class="dot"></span><span class="lbl">Not ready</span></span>`;
+}
+
+const box=(c,k,label,on)=>`<button class="chk" role="checkbox" aria-checked="${!!on}" data-id="${c.id}" data-k="${k}"><span class="box"></span>${esc(label)}</button>`;
+
+function actions(c){
+  if(c.phase==='done')return '';
+  if(c.phase==='or')return `<div class="bot"><button class="act alt" data-id="${c.id}" data-a="finish">Case finished</button></div>`;
+  const checks=S.mode===3?ITEMS.map(([k,l])=>box(c,k,l,c[k])).join(''):box(c,'all',"Surgeon's part done",ready(c));
+  const roll=ready(c)?`<button class="act" data-id="${c.id}" data-a="roll">Roll back to ${esc(c.room)}</button>`:'';
+  return `<div class="bot"><div class="checks ${S.mode===3?'three':''}">${checks}</div>${roll}</div>`;
+}
+
+function render(){
+  const list=rows(),waiting=list.filter(c=>c.phase==='pre');
+  $('count').innerHTML=`${waiting.filter(ready).length} of ${waiting.length}<small>waiting patients ready to roll back</small>`;
+  // A surgeon with a case in the OR whose next waiting case is not ready: the room flip is held up.
+  $('alerts').innerHTML=[...new Set(list.map(c=>c.sx))].map(sx=>{
+    const mine=list.filter(c=>c.sx===sx),next=mine.find(c=>c.phase==='pre');
+    if(!next||ready(next)||!mine.some(c=>c.phase==='or'))return '';
+    return `<div class="alert"><b>${esc(sx)}</b>: next case (${esc(next.t)}, ${esc(next.room)}) cannot roll back. Needs ${esc(missing(next).join(', '))}.</div>`;
+  }).join('');
+  $('list').innerHTML=list.map(c=>`<li class="row ${c.phase==='done'?'done':''}">
+    <div class="top">
+      <div><span class="time">${esc(c.t)}</span><span class="room">${esc(c.room)}</span></div>
+      <div><span class="pt">${esc(c.pt)}</span> <span class="sx">${esc(c.sx)}</span><span class="proc">${esc(c.proc)}</span></div>
+      ${status(c)}
+    </div>${actions(c)}</li>`).join('');
+  $('m3').setAttribute('aria-pressed',S.mode===3);$('m1').setAttribute('aria-pressed',S.mode===1);
+}
+
+function keepFocus(sel){render();const el=document.querySelector(sel);if(el)el.focus()}
+
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const c=S.cases[+b.dataset.id];
+  if(b.dataset.k){
+    const k=b.dataset.k;
+    if(k==='all'){const v=ready(c)?0:1;ITEMS.forEach(([i])=>c[i]=v)}else c[k]=c[k]?0:1;
+    keepFocus(`.chk[data-id="${c.id}"][data-k="${k}"]`);
+  }else if(b.dataset.a==='roll'&&ready(c)){
+    // The room's previous case leaves the room as this one rolls back.
+    S.cases.forEach(o=>{if(o.room===c.room&&o.phase==='or')o.phase='done'});
+    c.phase='or';keepFocus(`.act[data-id="${c.id}"]`);
+  }else if(b.dataset.a==='finish'){c.phase='done';render()}
+});
+$('who').addEventListener('change',e=>{S.who=e.target.value;render()});
+$('m3').addEventListener('click',()=>{S.mode=3;render()});
+$('m1').addEventListener('click',()=>{S.mode=1;render()});
+$('reset').addEventListener('click',()=>{S=fresh();$('who').value='';render()});
+
+$('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+[...new Set(SAMPLE.map(c=>c.sx))].forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;$('who').appendChild(o)});
+render();
+}
+</script>
+</body>
+</html>
